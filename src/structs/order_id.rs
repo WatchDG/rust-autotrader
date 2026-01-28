@@ -6,3 +6,11 @@ impl<T> OrderId<T> {
         Self(value)
     }
 }
+
+impl<T> crate::OrderIdGetter for OrderId<T> {
+    type Id = T;
+
+    fn order_id(&self) -> &OrderId<T> {
+        self
+    }
+}
